@@ -1,4 +1,18 @@
 function Create() {
+
+    const bookCreate = (e) => {
+        e.preventDefault();
+        console.log('Default behavior has been prevented.');
+        
+        console.log("Title:", e.target.title.value);
+        console.log("Author:", e.target.author.value);
+        console.log("Publisher:", e.target.publisher.value);
+        console.log("Genre:", e.target.genre.value);
+        console.log("Number of Pages:", e.target.pages.value);
+        console.log("Rating:", e.target.rating.value);
+        console.log("Synopsis:", e.target.synopsis.value);
+    }
+
   return (
     <main>
       <div className="entire-create">
@@ -21,6 +35,7 @@ function Create() {
       <div className="middle-create">
         <section>
         <div className="middle-create-content">
+            <form onSubmit = {bookCreate} />
             <h1>CREATE NEW COMIC</h1>
 
          <form className="form-one" action="">

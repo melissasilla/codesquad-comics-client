@@ -1,4 +1,20 @@
-function Signup() {
+function Signup({user, setUser}) {
+
+const bookSignup = (e) => {
+    e.preventDefault();
+    console.log('Default behavior has been prevented.');
+
+
+     console.log("First Name:", e.target.first.value);
+     console.log("Last Name:", e.target.last.value);
+     console.log("Email Address:", e.target.email.value);
+     console.log("Password:", e.target.password.value);
+}
+
+
+
+
+
   return (
     <main>
 <div className="entire-login">
@@ -20,6 +36,7 @@ function Signup() {
     <div className="middle-login">
     <section>
         <div className="middle-login-content">
+        <form onSubmit = {bookSignup} />
         <h1>LOGIN</h1>
 
         <form className="first-name" action="">

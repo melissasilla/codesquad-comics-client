@@ -1,7 +1,17 @@
+import { useState, useEffect } from "react";
 import booksData from "../data/books";
 
 
+
 function Admin() {
+  
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    setBooks(booksData);
+  }, []);
+
+
   return (
     <main>
 <div className="entire-admin">
@@ -38,8 +48,8 @@ function Admin() {
 
             
             <tbody className="comic-tbody">
-              {booksData.map((book) => (
-                  <tr Key={book.id}>
+              {books.map((book) => (
+                  <tr key={book.id}>
                     <td>{book.title}</td>
                     <td>
                       <button className="button-edit" type="button">Edit</button>

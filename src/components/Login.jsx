@@ -1,4 +1,13 @@
-function Login() {
+function Login({ user, setUser }) {
+
+  const bookLogin = (e) => {
+        e.preventDefault();
+        console.log('Default behavior has been prevented.');
+
+        console.log("Email Address:", e.target.email.value);
+        console.log("Password:", e.target.password.value);
+  }
+
   return (
 <main>
 <div className="entire-login">
@@ -20,6 +29,7 @@ function Login() {
     <div className="middle-login">
     <section>
         <div className="middle-login-content">
+        <form onSubmit = {bookLogin} />
         <h1>LOGIN</h1>
 
         <form className="form-eight" action="">

@@ -1,9 +1,39 @@
+import React, {useState, useEffect} from 'react';
+import booksData from "../data/books";
+
 function Update() {
-  return (
+
+const id = booksData[1].id;
+const [book, setBook] = useState({});
+
+useEffect(() => {
+    const findBookId = booksData.find((item) => item.id === id);
+    if (findBookId) {
+        setBook(findBookId);
+    }
+
+}, []);
+
+const bookUpdate = (e) => {
+    e.preventDefault();
+    console.log('Default behavior has been prevented.');
+
+
+     console.log("Title:", e.target.title.value);
+     console.log("Author:", e.target.author.value);
+     console.log("Publisher:", e.target.publisher.value);
+     console.log("Genre:", e.target.genre.value);
+     console.log("Number of Pages:", e.target.pages.value);
+     console.log("Rating:", e.target.rating.value);
+     console.log("Synopsis:", e.target.synopsis.value);
+} 
+
+
+return (
 <main>
   <div className="entire-update">
   <div className="top-update">
-    <img src="public/images/CodeSquad-Comics-logo.png" alt="CodeSquad Comics logo" />
+    <img src="/images/CodeSquad-Comics-logo.png" alt="CodeSquad Comics logo" />
 
     <div className="entire-nav-bar">
      <nav className="nav-bar">
@@ -23,22 +53,26 @@ function Update() {
         <div className="middle-update-content">
         <h1>Update Comic</h1>
 
-        <form action="">
-            <label for="email">Title:</label>
-            <input type="text" id="title" placeholder="title value stored in the database" />
+    <form onSubmit = {bookUpdate}>
 
-        </form>
 
-        <form action="">
-            <label for="password">Author:</label>
-            <input type="text" id="author" placeholder="author value stored in the database" />
+        <div className="form-group">
+            <label htmlFor="title">Title:</label>
+            <input type="text" id="title" name = "title" placeholder="title value stored in the database" required defaultValue ={book.title || ""}/>
+ 
+        </div>
+    
 
-        </form>
+        <div className="form-group">
+            <label htmlFor="author">Author:</label>
+            <input type="text" id="author" name = "author" placeholder="author value stored in the database" required defaultValue = {book.author || ""}/>
 
-        <form action="">
-            <label for="password">Publisher:</label>
-            <select id="publisher" name="publisher">
-                <option value="option0">publisher value stored in the database</option>
+        </div>
+
+        <div className = "form-group">
+            <label htmlFor="publisher">Publisher:</label>
+            <select id="publisher" name="publisher" defaultValue ={book.publisher || ""}>
+                <option value="option">"publisher value stored in the database"</option>
                 <option value="option1">BOOM! Box</option>
                 <option value="option2">DC Comics</option>
                 <option value="option3">Harry N. Abrams</option>
@@ -50,45 +84,55 @@ function Update() {
                 <option value="option9">VIZ Media LLC</option>
             </select>
 
-        </form>
+        </div>
 
-        <form action="">
-            <label for="genre">Genre:</label>
-            <input type="text" id="genre" placeholder="genre data stored in the database" />
-
-        </form>
-
-
-        <form action="">
-            <label for="number">Number of Pages:</label>
-            <input type="number" id="number" placeholder="255" />
-
-        </form>
-
-        <form action="">
-            <label for="rating">Rating:</label>
-            <input type="number" id="rating" placeholder="5" />
-
-        </form>
-
-
-         <form action="">
-            <label for="synopsis">Synopsis:</label>
-            <textarea id="feedback" name="feedback" rows="5" cols="10" placeholder="synopsis value stored in the database">
-            </textarea>
-
-        </form>
-
-         <button className="button-update" type="submit">Submit</button>
+        <div className = "form-group">
+            <label htmlFor="genre">Genre:</label>
+            <input type="text" id="genre" name = "genre" placeholder="genre data stored in the database"  required defaultValue = {book.genre || ""} />
 
         </div>
 
+
+        <div className = "form-group">
+            <label htmlFor="pages">Number of Pages:</label>
+            <input type="number" id="pages" name = "pages" placeholder="255"  required defaultValue = {book.pages || ""}/>
+
+        </div>
+
+        <div className = "form-group">
+            <label htmlFor="rating">Rating:</label>
+            <input type="number" id="rating" name = "rating" placeholder="5"  required defaultValue = {book.rating || ""} />
+        </div>
+
+
+         <div className = "form-group">
+            <label htmlFor="synopsis">Synopsis:</label>
+            <textarea 
+            id="synopsis" 
+            name="synopsis" 
+            rows="5" 
+            cols="10" 
+            placeholder="synopsis value stored in the database" 
+            defaultValue = {book.synopsis || ""}>
+            </textarea>
+        </div>
+     
+        
+       
+    
+       
+
+    <button className="button-update" type="submit">Submit</button>
+
+    </form>
+    </div>
     </section>
-    </div>
-    </div>
+</div>
+</div>
 </main>
 
-  )
+  );
+  
 }
 
 

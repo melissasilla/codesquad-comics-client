@@ -1,7 +1,17 @@
+import { useState, useEffect } from "react";
 import booksData from "../data/books";
 
 function Home() {
+
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    setBooks(booksData);
+  }, []);
+
+
   return (
+  
 <main>
     <div className="entire-index">
     <div className="top-index">
@@ -34,7 +44,7 @@ function Home() {
 
 <section className="index-middle">
 
-{booksData.map((book) => (
+{books.map((book) => (
     <div className="comic-index" key={book.id} >
     <div className="comic-img" >
    <img src={book.image} style={{ width: '200px' }} alt={book.title} />
