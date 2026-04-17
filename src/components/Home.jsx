@@ -6,7 +6,21 @@ function Home() {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    setBooks(booksData);
+  
+    fetch("https://course-project-codesquad-comics-server.onrender.com/api/books")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch books");
+        }
+        return response.json();
+      })
+        .then((data) => {
+          setBooks(data);
+        })
+        .catch((error) => {
+          console.error("Error fetching books:", error);
+        });
+
   }, []);
 
 

@@ -8,7 +8,36 @@ function Admin() {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    setBooks(booksData);
+    fetch("https://course-project-codesquad-comics-server.onrender.com/api/books")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch books");
+        }
+        return response.json();
+      })
+        .then((data) => {
+          setBooks(data);
+        })
+        .catch((error) => {
+          console.error("Error fetching books:", error);
+        });
+
+        const booksDelete = (bookId) => {
+          fetch(`https://course-project-codesquad-comics-server.onrender.com/api/books/delete/${bookId}`, {method: "DELETE"}
+      )}
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to delete book");
+            }
+            return response.json();
+          })
+          .then((data) => {
+            console.log("Book deleted successfully:", data);
+          })
+          .catch((error) => {
+            console.error("Error deleting book:", error);
+          });
+
   }, []);
 
 
@@ -52,11 +81,13 @@ function Admin() {
                   <tr key={book.id}>
                     <td>{book.title}</td>
                     <td>
-                      <button className="button-edit" type="button">Edit</button>
+                      <Link to="/update" className="button-update" type="button">Update</Link>
+                      
                     </td>
 
                     <td>
-                      <button className="button-delete" type="button">Delete</button>
+                      <button className="button-delete" type="button" onClick={() => booksDelete(book.id)}>Delete
+                      </button>
                     </td>
 
                   </tr>

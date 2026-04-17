@@ -1,9 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import booksData from "../data/books";
+import { useParams } from "react-router-dom";
 
 function Update() {
 
-const id = booksData[1].id;
+const { bookId } = useParams();
+
 const [book, setBook] = useState({});
 
 useEffect(() => {
@@ -11,6 +13,30 @@ useEffect(() => {
     if (findBookId) {
         setBook(findBookId);
     }
+
+    fetch("https://course-project-codesquad-comics-server.onrender.com/api/books/${bookId}" ,{method: "POST",
+            headers: {
+                "content-type": "application/json",
+            },
+            body: JSON.stringify(body)
+        } )
+           .then(response) => {
+                if(!Response.ok) {
+                    throw new Error ("Book could not be found.");
+                }
+                return response.json();
+           }
+             .then((data) => {
+                console.log("Book has been found:", data);
+                localStorage.setItem("user", JSON.stringify(data));
+                navigate("/admin");
+
+            .catch((error) => {
+                console.error("Error finding book:", error);
+            });
+
+             }, 
+            [bookId]);
 
 }, []);
 
@@ -27,6 +53,42 @@ const bookUpdate = (e) => {
      console.log("Rating:", e.target.rating.value);
      console.log("Synopsis:", e.target.synopsis.value);
 } 
+
+
+const body = {
+            title: e.target.title.value,
+            author: e.target.author.value,
+            publisher: e.target.publisher.value,
+            genre: e.target.genre.value,
+            pages: e.target.pages.value,
+            rating: e.target.rating.value,
+            synopsis: e.target.synopsis.value
+}
+
+
+fetch("https://course-project-codesquad-comics-server.onrender.com/api/books/edit/${bookId}" ,{method: "PUT",
+            headers: {
+                "content-type": "application/json",
+            },
+            body: JSON.stringify(body)
+        } )
+           .then(response) => {
+                if(!Response.ok) {
+                    throw new Error ("Update has failed.");
+                }
+                return response.json();
+           }
+             .then((data) => {
+                console.log("Book updated successfully:", data);
+                setBook(result);
+                navigate("/admin");
+
+            .catch((error) => {
+                console.error("Update error:", error);
+            });
+
+             });
+
 
 
 return (

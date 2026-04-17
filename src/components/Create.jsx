@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 function Create() {
+
+    const navigate = useNavigate();
 
     const bookCreate = (e) => {
         e.preventDefault();
@@ -11,7 +15,39 @@ function Create() {
         console.log("Number of Pages:", e.target.pages.value);
         console.log("Rating:", e.target.rating.value);
         console.log("Synopsis:", e.target.synopsis.value);
-    }
+
+        const body = {
+            title: e.target.title.value,
+            author: e.target.author.value,
+            publisher: e.target.publisher.value,
+            genre: e.target.genre.value,
+            pages: e.target.pages.value,
+            rating: e.target.rating.value,
+            synopsis: e.target.synopsis.value
+        }
+
+
+        fetch("https://course-project-codesquad-comics-server.onrender.com/api/books/create" ,{method: "POST",
+            headers: {
+                "content-type": "application/json",
+            },
+            body: JSON.stringify(body)
+        } )
+           .then(response) => {
+                if(!Response.ok) {
+                    throw new Error ("Failed to create book");
+                }
+                return response.json();
+           }
+             .then((data) => {
+                console.log("Book has been created successfully:", data);
+                navigate("/admin");
+
+            .catch((error) => {
+                console.error("Error creating book:", error);
+            });
+
+             });
 
   return (
     <main>
